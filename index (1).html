@@ -1,145 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Will you be my Valentine?</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Muskan ❤️</title>
+    <style>
+        body {
+            background-color: #ffdae0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
 
-  <!-- Confetti library -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: moveHearts 5s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
 
-  <style>
-    :root {
-      --bg1: #ffd6e7;
-      --bg2: #ffeef6;
-      --card: #ffffffcc;
-      --yes: #ff3b7a;
-      --yesHover: #ff1f68;
-    }
+        @keyframes moveHearts {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
 
-    * { box-sizing: border-box; }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            animation: fadeIn 0.8s ease-in-out;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
-      font-family: system-ui, sans-serif;
-      overflow: hidden;
-      padding: 16px;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
 
-    /* FULL-SCREEN CONFETTI CANVAS */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-    }
+        h1 { color: #d63384; font-size: 24px; }
+        .btn-container { margin-top: 20px; display: flex; justify-content: space-around; min-height: 50px; }
+        
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            z-index: 10;
+        }
 
-    .card {
-      width: min(720px, 92vw);
-      padding: 26px 22px;
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border-radius: 22px;
-      text-align: center;
-      box-shadow: 0 18px 60px rgba(0,0,0,.15);
-    }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #f8f9fa; color: #333; position: absolute; }
+        
+        .hidden { display: none; }
+        
+        .gift-box { 
+            display: inline-block; 
+            padding: 15px; 
+            background: #ffe5ec; 
+            margin: 5px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            border: 2px solid #ff4d6d; 
+            font-weight: bold;
+        }
 
-    .art {
-      width: min(260px, 80vw);
-      margin: 0 auto 10px;
-      display: block;
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));
-    }
-
-    h1 {
-      font-size: clamp(26px, 4vw, 44px);
-      margin: 12px 0 18px;
-    }
-
-    .button-zone {
-      position: relative;
-      width: min(520px, 92%);
-      height: 150px;
-      margin: 0 auto;
-      touch-action: none;
-    }
-
-    button {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      padding: 16px 24px;
-      font-size: 18px;
-      font-weight: 800;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0,0,0,.14);
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform .12s ease, background .12s ease;
-    }
-
-    #yesBtn {
-      left: 18%;
-      background: var(--yes);
-      color: #fff;
-    }
-    #yesBtn:hover { background: var(--yesHover); }
-
-    #noBtn {
-      left: 62%;
-      background: #e5e7eb;
-      color: #111827;
-    }
-
-    .hint {
-      margin-top: 10px;
-      font-size: 13px;
-      opacity: .7;
-    }
-
-    .result {
-      display: none;
-      margin-top: 18px;
-      animation: pop .35s ease;
-    }
-
-    .result h2 {
-      font-size: clamp(30px, 4.5vw, 46px);
-      margin: 10px 0;
-    }
-
-    .fireworks {
-      width: min(380px, 90vw);
-      margin: 0 auto;
-      display: block;
-    }
-
-    @keyframes pop {
-      from { transform: scale(.96); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-  </style>
+        .letter { text-align: left; font-style: italic; color: #555; line-height: 1.5; font-size: 14px; max-height: 250px; overflow-y: auto; padding-right: 5px; }
+        img { max-width: 150px; border-radius: 10px; margin-bottom: 10px; }
+    </style>
 </head>
-
 <body>
-  <canvas id="confettiCanvas"></canvas>
 
-  <main class="card">
-    <!-- ANIMAL WITH HEART -->
-    <svg class="art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="fur" x1="0" x2="1">
-          <stop offset="0" stop-color="#f7c7a1"/>
-          <stop offset="1" stop-color="#f2a97b"/>
-        </linearGradient>
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+    <div id="page1" class="container">
+        <h1>Hey Muskan,<br>Will you be my Valentine?</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="nextPage(2)">YES OF COURSE</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NO THANK YOU</button>
+        </div>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <h1>Yay, you said yes!</h1>
+        <p>Pick your gifts, Mishiii:</p>
+        <div class="gift-box" onclick="nextPage('gift1')">🎁 Gift 1</div>
+        <div class="gift-box" onclick="nextPage('gift2')">🎁 Gift 2</div>
+        <div class="gift-box" onclick="nextPage('gift3')">🎁 Gift 3</div>
+    </div>
+
+    <div id="gift1" class="container hidden">
+        <h1>Gift #1: Virtual Hug</h1>
+        <p>Sending you the biggest hug in the world! 🤗❤️</p>
+        <button id="yesBtn" onclick="nextPage(2)">Back to Gifts</button>
+        <button id="yesBtn" onclick="nextPage(3)">Next Stage</button>
+    </div>
+
+    <div id="gift2" class="container hidden">
+        <h1>Gift #2: A Promise</h1>
+        <p>I promise to always make you smile, even when things are tough. ✨</p>
+        <button id="yesBtn" onclick="nextPage(2)">Back to Gifts</button>
+        <button id="yesBtn" onclick="nextPage(3)">Next Stage</button>
+    </div>
+
+    <div id="gift3" class="container hidden">
+        <h1>Gift #3: 1000 Kisses</h1>
+        <p>Ready to be showered with kisses? 💋💋💋</p>
+        <button id="yesBtn" onclick="nextPage(2)">Back to Gifts</button>
+        <button id="yesBtn" onclick="nextPage(3)">Next Stage</button>
+    </div>
+
+    <div id="page3" class="container hidden">
+        <h1>Your Rose Bouquet</h1>
+        <img src="https://cdn-icons-png.flaticon.com/512/1043/1043322.png" alt="Roses">
+        <p>"You will forever be my only option."</p>
+        <button id="yesBtn" onclick="nextPage(4)">Read my letter ❤️</button>
+    </div>
+
+    <div id="page4" class="container hidden">
+        <h1>Words from my Heart</h1>
+        <div class="letter">
+            To the love of my life <b>Muskan</b>,<br><br>
+            You make my life so meaningful. I am so lucky to have you. I love you wholeheartedly and can't wait to continue loving you forever.<br><br>
+            Always, Forever. I love you so so so so so muchhhhhhhh and will stay with you till my last breath. Mishiii jb tu sath hoti hai to muje sb acha acha lgne lgta hai😚. Hmesha ese hi mere sath rhna or mko dher sara piyaaarrrr krte rhna🥰.<br><br>
+            Or hnnn.. agr aaj "mtlb" 😛 Valentines day + My bday :- agr kissy ni mili aaj bhi to mai tumkiii baat ni krunga 😭.<br><br>
+            Orr ..agr mko jealous feel krvayi na tune kbiiii... Tooooooooooooooooooo Mai ro bi dunga 🥺
+        </div>
+        <button id="yesBtn" style="margin-top:10px" onclick="nextPage(5)">Next</button>
+    </div>
+
+    <div id="page5" class="container hidden">
+        <h1>A song for you</h1>
+        <p>Scan this or click to restart!</p>
+        <img src="https://www.youtube.com/channel/UCyNJURC5bvqIQ9vO9PBrYrA/join3" alt="QR Code">
+        <br><br>
+        <button onclick="location.reload()">Restart ❤️</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function nextPage(pageId) {
+            document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+            if(typeof pageId === 'number') {
+                document.getElementById('page' + pageId).classList.remove('hidden');
+            } else {
+                document.getElementById(pageId).classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
         <linearGradient id="heart" x1="0" x2="1">
           <stop offset="0" stop-color="#ff4d7d"/>
           <stop offset="1" stop-color="#ff1f68"/>
@@ -301,6 +342,7 @@
   </script>
 </body>
 </html>
+
 
 
 
